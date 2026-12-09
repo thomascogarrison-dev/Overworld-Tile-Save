@@ -47,17 +47,13 @@ namespace overworldSave {
 //% weight=40
 //% group="Tilemap saves"
 export function reloadCurrentTilemap(): void {
-    const current = tiles.getTilemap()
+    const scene = game.currentScene()
 
-    if (!current) return
+    if (!scene.tileMap) return
 
-    const blank = tiles.createTilemap(
-        current.getTilemapData(),
-        current.getTileset(),
-        current.getTileScale()
-    )
+    const current = scene.tileMap.data
 
-    tiles.setTilemap(blank)
+    tiles.setTilemap(null)
     tiles.setTilemap(current)
 }
     /**
