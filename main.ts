@@ -42,7 +42,24 @@ namespace overworldSave {
         settings.writeNumber(name + "-ots-valid", FORMAT_VERSION);
         return true;
     }
+//% blockId=overworldtilesave_reload_tilemap
+//% block="reload current tilemap"
+//% weight=40
+//% group="Tilemap saves"
+export function reloadCurrentTilemap(): void {
+    const current = tiles.getTilemap()
 
+    if (!current) return
+
+    const blank = tiles.createTilemap(
+        current.getTilemapData(),
+        current.getTileset(),
+        current.getTileScale()
+    )
+
+    tiles.setTilemap(blank)
+    tiles.setTilemap(current)
+}
     /**
      * Rebuild the saved 2D grid. Pass the returned array to overworld.setOverworld16/8.
      */
