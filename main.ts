@@ -1,4 +1,36 @@
-                if (map) {
+//% color="#26734D" icon="\uf0c7"
+namespace overworldSave {
+    const FORMAT_VERSION = 1;
+
+    /**
+     * Save a complete Overworld grid.
+     * Pass the same 2D TileMapData array that you pass to overworld.setOverworld16/8.
+     */
+    //% blockId=overworldtilesave_save_overworld
+    //% block="save overworld $maps as $name"
+    //% maps.shadow=variables_get
+    //% maps.defl=overworldMaps
+    //% name.defl="world1"
+    //% weight=100
+    //% group="Overworld saves"
+    export function saveOverworld(maps: tiles.TileMapData[][], name: string): boolean {
+        if (!maps || !name.length || maps.length > 255) return false;
+
+        // Mark the save invalid until every tilemap and the grid metadata are written.
+        settings.writeNumber(name + "-ots-valid", 0);
+
+        const metadata: number[] = [FORMAT_VERSION, maps.length];
+
+        for (let row = 0; row < maps.length; row++) {
+            const mapRow = maps[row] || [];
+            if (mapRow.length > 255) return false;
+            metadata.push(mapRow.length);
+
+            for (let col = 0; col < mapRow.length; col++) {
+                const map = mapRow[col];
+                metadata.push(map ? 1 : 0);
+
+                  if (map) {
                     // TilemapGen's serializer preserves the tile data, wall layer,
                     // tileset images, and tile scale.
                     tilegen.saveTilemap(mapKey(name, row, col), map);
