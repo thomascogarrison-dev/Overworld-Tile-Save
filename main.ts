@@ -56,9 +56,6 @@ export function reloadCurrentTilemap(): void {
     tiles.setTilemap(null)
     tiles.setTilemap(current)
 }
-    /**
-     * Rebuild the saved 2D grid. Pass the returned array to overworld.setOverworld16/8.
-     */
     //% blockId=overworldtilesave_load_overworld
     //% block="load overworld $name"
     //% name.defl="world1"
